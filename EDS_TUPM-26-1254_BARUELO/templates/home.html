@@ -1,0 +1,99 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+REN-01 | Home
+{% endblock %}
+
+{% block content %}
+
+<div style="background: #102a43;
+            color: white;
+            padding: 45px;
+            border-radius: 12px;">
+
+    <h4>RENEWABLE ENERGY SYSTEMS | REN-01</h4>
+
+    <h1>Wind Turbine Monitoring System</h1>
+
+    <p>
+        Industrial SCADA-Based Wind Turbine
+        Performance Analysis and Anomaly Detection
+    </p>
+
+    <p>
+        A data-driven application designed to analyze
+        wind turbine performance, power generation,
+        wind speed, and operational anomalies using
+        historical datasets from Kaggle.
+    </p>
+
+    {% if current_user.is_authenticated %}
+
+        <a href="{{ url_for('dashboard') }}"
+           style="display: inline-block;
+                  background: #087e8b;
+                  color: white;
+                  padding: 12px 24px;
+                  border-radius: 6px;
+                  text-decoration: none;">
+            Open Dashboard
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('login') }}"
+           style="display: inline-block;
+                  background: #087e8b;
+                  color: white;
+                  padding: 12px 24px;
+                  border-radius: 6px;
+                  text-decoration: none;">
+            Sign In
+        </a>
+
+    {% endif %}
+
+</div>
+
+<h2>System Modules</h2>
+
+<div style="display: grid;
+            grid-template-columns:
+            repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;">
+
+    <div style="background: white; padding: 25px;
+                border-radius: 10px;">
+        <h3>01 | Data Processing</h3>
+        <p>Dataset preparation and cleaning.</p>
+    </div>
+
+    <div style="background: white; padding: 25px;
+                border-radius: 10px;">
+        <h3>02 | Statistical Analysis</h3>
+        <p>Wind turbine performance evaluation.</p>
+    </div>
+
+    <div style="background: white; padding: 25px;
+                border-radius: 10px;">
+        <h3>03 | Anomaly Detection</h3>
+        <p>Identification of unusual operational records.</p>
+    </div>
+
+    <div style="background: white; padding: 25px;
+                border-radius: 10px;">
+        <h3>04 | SCADA Dashboard</h3>
+        <p>Data visualization and performance monitoring.</p>
+    </div>
+
+</div>
+
+<h2>Project Information</h2>
+
+<p><strong>Research Code:</strong> REN-01</p>
+<p><strong>Student:</strong> BARUELO</p>
+<p><strong>Student ID:</strong> TUPM-26-1254</p>
+<p><strong>Data Source:</strong> Kaggle</p>
+
+{% endblock %}

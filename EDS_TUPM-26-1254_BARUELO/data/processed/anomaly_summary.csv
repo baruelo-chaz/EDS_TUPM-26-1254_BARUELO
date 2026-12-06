@@ -1,0 +1,6 @@
+turbine,total_records,z_score_anomalies,iqr_anomalies,threshold_anomalies,total_anomalies,anomaly_percentage
+Kelmarsh 2,117916,1951,10947,10901,17471,14.82
+Kelmarsh 3,89266,1388,8887,10024,15440,17.3
+Kelmarsh 4,117037,2119,10531,11212,17385,14.85
+Kelmarsh 5,116234,1779,12349,13694,21595,18.58
+Kelmarsh 6,110545,1481,10653,13650,19835,17.94

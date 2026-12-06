@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>REN-01 | Wind Turbine SCADA</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            color: #526477;
+            font-size: 15px;
+        }
+
+        .value {
+            font-size: 27px;
+            font-weight: bold;
+            color: #087e8b;
+        }
+
+        section {
+            margin-top: 30px;
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #102a43;
+            color: white;
+        }
+
+        .status {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav style="background: #10283f;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;">
+
+    <a href="{{ url_for('home') }}"
+       style="color: white; font-weight: bold;
+              text-decoration: none;">
+        REN-01 | SCADA
+    </a>
+
+    <div style="display: flex; gap: 24px;
+                align-items: center; flex-wrap: wrap;">
+
+        <a href="{{ url_for('home') }}"
+           style="color: white; text-decoration: none;">
+            Home
+        </a>
+
+        {% if current_user.is_authenticated %}
+
+        <a href="{{ url_for('dashboard') }}"
+           style="color: white; text-decoration: none;">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('analysis') }}"
+           style="color: white; text-decoration: none;">
+            Analysis
+        </a>
+
+        <a href="{{ url_for('methodology') }}"
+           style="color: white; text-decoration: none;">
+            Methodology
+        </a>
+
+        <a href="{{ url_for('references') }}"
+           style="color: white; text-decoration: none;">
+            References
+        </a>
+
+        <a href="{{ url_for('logout') }}"
+           style="color: #5eead4; text-decoration: none;">
+            Sign Out
+        </a>
+
+        {% else %}
+
+        <a href="{{ url_for('login') }}"
+           style="color: white; text-decoration: none;">
+            Sign In
+        </a>
+
+        <a href="{{ url_for('register') }}"
+           style="color: white; text-decoration: none;">
+            Register
+        </a>
+
+        {% endif %}
+
+    </div>
+</nav>
+
+<header>
+    <h1>WIND TURBINE MONITORING SYSTEM</h1>
+    <p>REN-01 | INDUSTRIAL SCADA DASHBOARD</p>
+    <p class="status">● MONITORING SYSTEM ONLINE</p>
+</header>
+
+<main>
+
+    <h2>System Overview</h2>
+
+    {% if error %}
+
+        <p class="error">
+            Dataset Error: {{ error }}
+        </p>
+
+    {% else %}
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Number of Turbines</h3>
+                <div class="value">
+                    {{ summary.total_turbines }}
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Average Power Generation</h3>
+                <div class="value">
+                    {{ summary.average_power }} kW
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Average Wind Speed</h3>
+                <div class="value">
+                    {{ summary.average_wind_speed }} m/s
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Total Records</h3>
+                <div class="value">
+                    {{ summary.total_records }}
+                </div>
+            </div>
+
+        </div>
+
+        <section>
+            <h2>Individual Turbine Performance</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Turbine</th>
+                        <th>Average Power (kW)</th>
+                        <th>Average Wind Speed (m/s)</th>
+                        <th>Maximum Power (kW)</th>
+                        <th>Records</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for turbine in turbines %}
+                    <tr>
+                        <td>{{ turbine.turbine }}</td>
+                        <td>{{ turbine.average_power }}</td>
+                        <td>{{ turbine.average_wind_speed }}</td>
+                        <td>{{ turbine.maximum_power }}</td>
+                        <td>{{ turbine.record_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+       
+<section>
+    <h2>Anomaly Detection Results</h2>
+
+    <p>
+        Detection Module:
+        <strong>Three Statistical Methods</strong>
+    </p>
+
+    <p>
+        Integration Status:
+        <strong>{{ anomaly_status }}</strong>
+    </p>
+
+    {% if anomaly %}
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Detected Anomalies</h3>
+            <div class="value">
+                {{ "{:,}".format(anomaly.total_anomalies) }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Analyzed Records</h3>
+            <div class="value">
+                {{ "{:,}".format(anomaly.total_records) }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Anomaly Percentage</h3>
+            <div class="value">
+                {{ anomaly.anomaly_percentage }}%
+            </div>
+        </div>
+
+    </div>
+
+    <h3>Anomaly Summary per Turbine</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Turbine</th>
+                <th>Total Records</th>
+                <th>Anomalies</th>
+                <th>Anomaly Percentage</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in turbine_anomalies %}
+            <tr>
+                <td>{{ item.turbine }}</td>
+                <td>{{ item.total_records }}</td>
+                <td>{{ item.total_anomalies }}</td>
+                <td>{{ item.anomaly_percentage }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Latest Detected Anomalies</h3>
+
+    {% if recent_anomalies %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Turbine</th>
+                <th>Power (kW)</th>
+                <th>Power Deviation (%)</th>
+                <th>Classification</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in recent_anomalies %}
+            <tr>
+                <td>{{ item.timestamp }}</td>
+                <td>{{ item.turbine }}</td>
+                <td>{{ item.power_kw }}</td>
+                <td>{{ item.power_deviation_pct }}</td>
+                <td>{{ item.anomaly_classification }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+        <p>No detailed anomaly records available.</p>
+    {% endif %}
+
+    {% else %}
+
+        <p>
+            Anomaly results are not available yet.
+            Run Module 03 to generate the results.
+        </p>
+
+    {% endif %}
+
+</section>
+
+
+    {% endif %}
+
+</main>
+
+<footer>
+    REN-01 Wind Turbine SCADA Monitoring System
+</footer>
+
+</body>
+</html>
